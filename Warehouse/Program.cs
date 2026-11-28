@@ -148,7 +148,8 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
 
         options.Events = new JwtBearerEvents
         {
-            OnTokenValidated = Warehouse.Middleware.SessionValidation.OnTokenValidated
+            OnTokenValidated = Warehouse.Middleware.SessionValidation.OnTokenValidated,
+            OnChallenge = Warehouse.Middleware.SessionValidation.OnChallenge
         };
     });
 

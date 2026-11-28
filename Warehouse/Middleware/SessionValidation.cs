@@ -56,5 +56,17 @@ namespace Warehouse.Middleware
             {
             }
         }
+
+        // context.Fail() por sí solo devuelve un 401 sin cuerpo; el frontend necesita el mensaje
+        // explícito para distinguir "sesión reemplazada" de cualquier otro 401 y forzar el logout.
+        public static Task OnChallenge(JwtBearerChallengeContext context)
+        {
+            if (context.AuthenticateFailure?.Message != "SESSION_REPLACED") return Task.CompletedTask;
+
+            context.HandleResponse();
+            context.Response.StatusCode = 401;
+            context.Response.ContentType = "application/json";
+            return context.Response.WriteAsync(JsonSerializer.Serialize(new { message = "SESSION_REPLACED" }));
+        }
     }
 }
