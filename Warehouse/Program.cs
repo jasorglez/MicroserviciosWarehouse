@@ -43,6 +43,7 @@ builder.Services.AddCors(options =>
 
 // Añadir HttpClient para Twilio
 builder.Services.AddHttpClient();
+builder.Services.AddMemoryCache();
 
 // Add services to the container.
 builder.Services.AddControllers().AddJsonOptions(x => 
@@ -145,6 +146,10 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             RequireExpirationTime = true
         };
 
+        options.Events = new JwtBearerEvents
+        {
+            OnTokenValidated = Warehouse.Middleware.SessionValidation.OnTokenValidated
+        };
     });
 
 var app = builder.Build();
