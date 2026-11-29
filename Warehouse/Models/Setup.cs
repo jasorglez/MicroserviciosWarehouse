@@ -23,6 +23,12 @@ namespace Warehouse.Models
         [Column("activate_oc")]
         public bool? ActivateOc { get; set; } = true;
 
+        [Column("enable_entry_evidence")]
+        public bool? EnableEntryEvidence { get; set; } = true;
+
+        [Column("enable_branch_pdf_report")]
+        public bool? EnableBranchPdfReport { get; set; } = true;
+
         [Column("active")]
         public bool Active { get; set; } = true;
     }

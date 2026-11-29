@@ -75,6 +75,8 @@ namespace Warehouse.Service
                 existingSetup.Description = setup.Description;
                 existingSetup.ProjectOrBranch = setup.ProjectOrBranch;
                 existingSetup.ActivateOc = setup.ActivateOc;
+                existingSetup.EnableEntryEvidence = setup.EnableEntryEvidence;
+                existingSetup.EnableBranchPdfReport = setup.EnableBranchPdfReport;
                 await _context.SaveChangesAsync();
                 return true;
             }
