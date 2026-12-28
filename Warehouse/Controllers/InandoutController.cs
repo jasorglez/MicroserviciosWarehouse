@@ -20,6 +20,21 @@ namespace Warehouse.Controllers
             _logger = logger ?? throw new ArgumentNullException(nameof(logger));
         }
 
+        [HttpGet("ot-usage/{idOt}")]
+        public async Task<IActionResult> GetOtUsageCount(int idOt)
+        {
+            try
+            {
+                var count = await _service.GetOtUsageCount(idOt);
+                return Ok(new { idOt, count, inUse = count > 0 });
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Error checking OT usage for OT {IdOt}", idOt);
+                return StatusCode(500, "An error occured while checking OT usage");
+            }
+        }
+
         [HttpGet]
         public async Task<IActionResult> GetInsAndOuts(int? idProject, int idWarehouse, string type)
         {

@@ -14,6 +14,19 @@ namespace Warehouse.Service
         _logger = logger ?? throw new ArgumentNullException(nameof(logger));
     }
 
+    public async Task<int> GetOtUsageCount(int idOt)
+    {
+        try
+        {
+            return await _context.Inandouts.CountAsync(i => i.IdOt == idOt);
+        }
+        catch (Exception ex)
+        {
+            _logger.LogError(ex, $"Error counting Inandout usage for OT {idOt}");
+            throw;
+        }
+    }
+
     public async Task<List<object>> GetInsAndOuts(int? idProject, int idWarehouse, string type)
     {
         try
@@ -304,6 +317,7 @@ namespace Warehouse.Service
 
 public interface IInandoutService
 {
+    Task<int> GetOtUsageCount(int idOt);
     Task<List<object>> GetInsAndOuts(int? idProject, int idWarehouse, string type);
     Task<object?> GetInAndOutById(int id);
     Task Save(Inandout inandout);
